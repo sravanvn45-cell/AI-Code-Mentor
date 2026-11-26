@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Mentor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/response.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <span>Code Mentor</span>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+            <button class="nav-item active" data-page="dashboard">
+                ◈ Dashboard
+            </button>
+
+            <button class="nav-item" data-page="explanation">
+                📖 Code Explanation
+            </button>
+
+            <button class="nav-item" data-page="bugs">
+                🐞 Bug Detection
+            </button>
+
+            <button class="nav-item" data-page="optimization">
+                ⚡ Code Optimization
+            </button>
+
+            <button class="nav-item" data-page="generation">
+                ✨ Code Generation
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>AI Powered Assistant</p>
+            <span>Built for developers</span>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-subtitle">AI CODE MENTOR</p>
+                <h2 id="current-page">Dashboard</h2>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                AI Assistant Online
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active-page">
+
+            <div class="hero">
+                <div>
+                    <p class="hero-tag">YOUR INTELLIGENT CODING PARTNER</p>
+
+                    <h1>Code smarter.<br>
+                        Learn faster.</h1>
+
+                    <p>
+                        Your personal AI programming assistant to explain,
+                        debug, optimize and generate code.
+                    </p>
+
+                    <button class="primary-button"
+                        onclick="showPage('explanation')">
+                        Get Started →
+                    </button>
+                </div>
+
+                <div class="hero-symbol">✦</div>
+            </div>
+
+
+            <div class="section-heading">
+                <h2>Explore Features</h2>
+                <p>Everything you need to improve your programming skills.</p>
+            </div>
+
+
+            <div class="feature-grid">
+
+                <div class="feature-card"
+                    onclick="showPage('explanation')">
+                    <div class="feature-icon">📖</div>
+                    <h3>Code Explanation</h3>
+                    <p>Understand complex code with simple explanations.</p>
+                    <span>Explore feature →</span>
+                </div>
+
+                <div class="feature-card"
+                    onclick="showPage('bugs')">
+                    <div class="feature-icon">🐞</div>
+                    <h3>Bug Detection</h3>
+                    <p>Identify errors and understand how to fix them.</p>
+                    <span>Explore feature →</span>
+                </div>
+
+                <div class="feature-card"
+                    onclick="showPage('optimization')">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Code Optimization</h3>
+                    <p>Improve code readability and performance.</p>
+                    <span>Explore feature →</span>
+                </div>
+
+                <div class="feature-card"
+                    onclick="showPage('generation')">
+                    <div class="feature-icon">✨</div>
+                    <h3>Code Generation</h3>
+                    <p>Generate code from your natural language requirements.</p>
+                    <span>Explore feature →</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CODE EXPLANATION -->
+        <section id="explanation" class="page">
+
+            <div class="page-intro">
+                <div class="feature-icon">📖</div>
+                <h1>Code Explanation</h1>
+                <p>
+                    Paste your code and let AI explain its functionality
+                    step by step.
+                </p>
+            </div>
+
+            <div class="editor-panel">
+
+                <label for="explanation-language">Programming Language</label>
+
+                <select id="explanation-language">
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="C++">C++</option>
+                </select>
+
+                <label for="explanation-code">Enter Your Code</label>
+
+                <textarea id="explanation-code"
+                    placeholder="Paste your code here..."
+                    rows="12"></textarea>
+
+                <button class="primary-button"
+                    onclick="runAI('explanation')">
+                    ✦ Explain Code
+                </button>
+
+                <div id="explanation-result" class="result-panel"></div>
+
+            </div>
+        </section>
+
+
+        <!-- BUG DETECTION -->
+        <section id="bugs" class="page">
+
+            <div class="page-intro">
+                <div class="feature-icon">🐞</div>
+                <h1>Bug Detection</h1>
+                <p>
+                    Find programming errors and receive AI-powered
+                    suggestions to fix them.
+                </p>
+            </div>
+
+            <div class="editor-panel">
+
+                <label for="bugs-language">Programming Language</label>
+
+                <select id="bugs-language">
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="C++">C++</option>
+                </select>
+
+                <label for="bugs-code">Enter Your Code</label>
+
+                <textarea id="bugs-code"
+                    placeholder="Paste the code you want to debug..."
+                    rows="12"></textarea>
+
+                <button class="primary-button"
+                    onclick="runAI('bugs')">
+                    ⚡ Detect Bugs
+                </button>
+
+                <div id="bugs-result" class="result-panel"></div>
+
+            </div>
+        </section>
+
+
+        <!-- CODE OPTIMIZATION -->
+        <section id="optimization" class="page">
+
+            <div class="page-intro">
+                <div class="feature-icon">⚡</div>
+                <h1>Code Optimization</h1>
+                <p>
+                    Improve your code with better performance,
+                    readability and efficiency.
+                </p>
+            </div>
+
+            <div class="editor-panel">
+
+                <label for="optimization-language">
+                    Programming Language
+                </label>
+
+                <select id="optimization-language">
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="C++">C++</option>
+                </select>
+
+                <label for="optimization-code">Enter Your Code</label>
+
+                <textarea id="optimization-code"
+                    placeholder="Paste the code you want to optimize..."
+                    rows="12"></textarea>
+
+                <button class="primary-button"
+                    onclick="runAI('optimization')">
+                    ◉ Optimize Code
+                </button>
+
+                <div id="optimization-result" class="result-panel"></div>
+
+            </div>
+        </section>
+
+
+        <!-- CODE GENERATION -->
+        <section id="generation" class="page">
+
+            <div class="page-intro">
+                <div class="feature-icon">✨</div>
+                <h1>Code Generation</h1>
+                <p>
+                    Describe your programming requirement
+                    and generate code instantly using AI.
+                </p>
+            </div>
+
+            <div class="editor-panel">
+
+                <label for="generation-language">
+                    Programming Language
+                </label>
+
+                <select id="generation-language">
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="C++">C++</option>
+                </select>
+
+                <label for="generation-requirement">
+                    Describe Your Requirement
+                </label>
+
+                <textarea id="generation-requirement"
+                    placeholder="Example: Create a Python program to calculate the factorial of a number..."
+                    rows="8"></textarea>
+
+                <button class="primary-button"
+                    onclick="runAI('generation')">
+                    ✦ Generate Code
+                </button>
+
+                <div id="generation-result" class="result-panel"></div>
+
+            </div>
+        </section>
+
+
+        <footer class="main-footer">
+            AI Code Mentor · Intelligent Programming Assistant
+        </footer>
+
+    </main>
+</div>
+
+
+<!-- MARKDOWN AND SECURITY LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<!-- CUSTOM JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
